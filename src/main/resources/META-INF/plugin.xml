@@ -1,0 +1,48 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN, cannot be changed between the plugin versions. -->
+    <id>com.coderrb.flutter-utils-rb</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Multiads-Utils</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://www.rbtechlab.in">Rb Techlab</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description>Flutter Tools and Utils For MultiAds and Rb Properties</description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <version>1.0.0</version>
+
+    <resource-bundle>messages.MyMessageBundle</resource-bundle>
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="MyToolWindow" factoryClass="com.coderrb.flutterutilsrb.MyToolWindowFactory"
+                    icon="AllIcons.Toolwindows.ToolWindowPalette"/>
+    </extensions>
+
+    <actions>
+        <action
+                id="CreateFlutterFeature"
+                text="Feature"
+                description="Create flutter feature structure"
+                icon="AllIcons.Actions.AddFile"
+                class="com.coderrb.flutterutilsrb.features.CreateFeatureAction">
+            <add-to-group group-id="NewGroup" anchor="last"/>
+        </action>
+        <action
+                id="CreateFlutterProject"
+                icon="AllIcons.Actions.EnableNewUiSelected"
+                class="com.coderrb.flutterutilsrb.project.CreateProjectAction">
+            <add-to-group group-id="FileMenu" anchor="first"/>
+            <add-to-group group-id="MainMenu" anchor="first"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt N"/>
+        </action>
+    </actions>
+</idea-plugin>
